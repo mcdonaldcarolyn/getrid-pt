@@ -1,0 +1,201 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Main Container */
+.landing-container {
+    text-align: center;
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* Typewriter Text Container */
+.typewriter-container {
+    min-height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+/* Typewriter Text */
+.typewriter-text {
+    font-size: 3rem;
+    font-weight: 400;
+    color: #000000;
+    letter-spacing: 0.05em;
+    overflow: hidden;
+    border-right: 3px solid #000000;
+    white-space: nowrap;
+    width: 0;
+    animation:
+        typing 4s steps(32) forwards,
+        blink-caret 0.75s step-end infinite,
+        remove-cursor 0.01s 4s forwards;
+    display: inline-block;
+}
+
+.typewriter-text span {
+    display: inline-block;
+}
+
+/* Typing Animation */
+@keyframes typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 30em;
+    }
+}
+
+/* Blinking Cursor Animation */
+@keyframes blink-caret {
+    from, to {
+        border-color: transparent;
+    }
+    50% {
+        border-color: #000000;
+    }
+}
+
+/* Remove cursor animation */
+@keyframes remove-cursor {
+    to {
+        border-right: none;
+    }
+}
+
+/* Stop cursor blinking after animation completes */
+.typewriter-text.animation-complete {
+    border-right: none;
+}
+
+/* Button Container */
+.button-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeIn 1s ease-in 2.5s forwards;
+}
+
+/* Button Fade In Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Button Styles */
+.btn {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 18px 40px;
+    background-color: transparent;
+    color: #000000;
+    border: 3px solid #000000;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: lowercase;
+    letter-spacing: 0.05em;
+    min-width: 200px;
+}
+
+.btn:hover {
+    background-color: #000000;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Camera Icon for Take Picture Button */
+.btn-camera::before {
+    content: "📷 ";
+    margin-right: 8px;
+}
+
+/* Upload Icon for Upload Picture Button */
+.btn-upload::before {
+    content: "📁 ";
+    margin-right: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .typewriter-text {
+        font-size: 2rem;
+    }
+    
+    .typewriter-container {
+        margin-bottom: 40px;
+        min-height: 100px;
+    }
+    
+    .button-container {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+    
+    .btn {
+        font-size: 1rem;
+        padding: 15px 30px;
+        min-width: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .typewriter-text {
+        font-size: 1.5rem;
+    }
+    
+    .typewriter-container {
+        min-height: 80px;
+    }
+    
+    .btn {
+        font-size: 0.9rem;
+        padding: 12px 25px;
+        min-width: 160px;
+    }
+}
+
+/* Alternative: Stop typing animation at specific point */
+@keyframes typing-with-pause {
+    0% {
+        width: 0;
+    }
+    95% {
+        width: 100%;
+    }
+    100% {
+        width: 100%;
+        border-right: none;
+    }
+}

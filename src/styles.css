@@ -1,0 +1,424 @@
+/* ==================== ADDITIONAL STYLES FOR APP ==================== */
+
+/* General page styles */
+.page {
+    min-height: 100vh;
+    padding: 20px;
+    display: none;
+}
+
+.page.hidden {
+    display: none !important;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ==================== BACK BUTTON ==================== */
+.back-button {
+    background: transparent;
+    border: 2px solid #000;
+    padding: 10px 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-bottom: 30px;
+    transition: all 0.3s;
+}
+
+.back-button:hover {
+    background: #000;
+    color: #fff;
+    transform: translateX(-5px);
+}
+
+/* ==================== UPLOAD/PREVIEW PAGE ==================== */
+.preview-section {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.preview-image {
+    max-width: 100%;
+    max-height: 500px;
+    border: 3px solid #000;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.upload-placeholder {
+    border: 3px dashed #ccc;
+    padding: 80px 40px;
+    text-align: center;
+    margin-top: 30px;
+    border-radius: 8px;
+    background: #fafafa;
+}
+
+.upload-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.upload-placeholder p {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.2rem;
+    color: #666;
+}
+
+/* ==================== BUTTON GROUPS ==================== */
+.button-group {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.btn-primary {
+    background: #000;
+    color: #fff;
+    border: 3px solid #000;
+    padding: 15px 40px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 0.05em;
+}
+
+.btn-primary:hover {
+    background: #333;
+    border-color: #333;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #000;
+    border: 3px solid #000;
+    padding: 15px 40px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 0.05em;
+}
+
+.btn-secondary:hover {
+    background: #000;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* ==================== LOADING PAGE ==================== */
+.loading-container {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.loading-spinner {
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid #000;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 30px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-container h2 {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.loading-container p {
+    font-family: 'Courier New', Courier, monospace;
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.loading-steps {
+    margin-top: 50px;
+    text-align: left;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.loading-step {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #f9f9f9;
+    border-left: 4px solid #ddd;
+    font-family: 'Courier New', Courier, monospace;
+    opacity: 0.5;
+    transition: all 0.5s;
+}
+
+.loading-step.active {
+    opacity: 1;
+    border-left-color: #000;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.step-icon {
+    font-size: 1.5rem;
+    margin-right: 15px;
+}
+
+.step-text {
+    font-size: 1rem;
+}
+
+/* ==================== RESULTS PAGE ==================== */
+.results-header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+    border-bottom: 3px solid #000;
+}
+
+.results-header h2 {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.condition-badge {
+    display: inline-block;
+    padding: 10px 25px;
+    background: #f0f0f0;
+    border: 2px solid #000;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1rem;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.recommendation {
+    margin-bottom: 45px;
+    padding: 30px;
+    border-left: 6px solid #000;
+    background: #f9f9f9;
+}
+
+.recommendation h3 {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.recommendation-reasoning {
+    font-family: 'Courier New', Courier, monospace;
+    font-style: italic;
+    margin-bottom: 25px;
+    color: #555;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.option-card {
+    background: #fff;
+    border: 2px solid #ddd;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.option-card:hover {
+    border-color: #000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.option-name {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.option-detail {
+    font-family: 'Courier New', Courier, monospace;
+    margin: 5px 0;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.option-contact {
+    color: #0066cc;
+    text-decoration: none;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.option-contact:hover {
+    text-decoration: underline;
+}
+
+.option-notes {
+    margin-top: 12px;
+    padding: 12px;
+    background: #fffbea;
+    border-left: 3px solid #f0ad4e;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* ==================== ERROR MODAL ==================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 40px;
+    border: 3px solid #000;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.modal-content p {
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 768px) {
+    .results-header h2 {
+        font-size: 2rem;
+    }
+    
+    .recommendation h3 {
+        font-size: 1.5rem;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    .btn-primary, .btn-secondary {
+        width: 100%;
+    }
+
+    .preview-image {
+        max-height: 400px;
+    }
+
+    .loading-container {
+        padding: 40px 20px;
+    }
+
+    .loading-steps {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .upload-placeholder {
+        padding: 60px 20px;
+    }
+
+    .upload-icon {
+        font-size: 3.5rem;
+    }
+
+    .btn-primary, .btn-secondary {
+        font-size: 1rem;
+        padding: 12px 30px;
+    }
+
+    .recommendation {
+        padding: 20px;
+    }
+
+    .option-card {
+        padding: 15px;
+    }
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page:not(.hidden) {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+.text-center {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}

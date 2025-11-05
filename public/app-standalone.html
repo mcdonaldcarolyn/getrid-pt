@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disposal Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page">
+        <div class="landing-container">
+            <div class="typewriter-container">
+                <h1 id="typewriter" class="typewriter-text">
+                    What do you want to get rid of?
+                </h1>
+            </div>
+            <div class="button-container">
+                <button id="take-picture-btn" class="btn btn-camera">
+                    Take Picture
+                </button>
+                <button id="upload-picture-btn" class="btn btn-upload">
+                    Upload Picture
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Page -->
+    <div id="upload-page" class="page hidden">
+        <div class="upload-container">
+            <button id="back-btn" class="back-btn">← Back</button>
+            <h2>Select Your Image</h2>
+            <img id="preview-image" class="preview-image hidden" alt="Preview">
+            <div class="button-group">
+                <button id="analyze-btn" class="btn btn-primary" disabled>
+                    Analyze Image
+                </button>
+                <button id="retake-btn" class="btn btn-secondary">
+                    Choose Different Image
+                </button>
+            </div>
+        </div>
+        <!-- Hidden file inputs -->
+        <input type="file" id="camera-input" accept="image/*" capture="environment" style="display: none;">
+        <input type="file" id="file-input" accept="image/*" style="display: none;">
+    </div>
+
+    <!-- Loading Page -->
+    <div id="loading-page" class="page hidden">
+        <div class="loading-container">
+            <h2>Analyzing Your Item...</h2>
+            <div class="loading-steps">
+                <div id="step-1" class="loading-step">
+                    <span class="step-icon">📸</span>
+                    <span class="step-text">Processing image...</span>
+                </div>
+                <div id="step-2" class="loading-step">
+                    <span class="step-icon">🤖</span>
+                    <span class="step-text">Identifying item...</span>
+                </div>
+                <div id="step-3" class="loading-step">
+                    <span class="step-icon">🗺️</span>
+                    <span class="step-text">Finding local options...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Page -->
+    <div id="results-page" class="page hidden">
+        <div class="results-container">
+            <button id="new-search-btn" class="back-btn">← New Search</button>
+            <div id="results-content"></div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="error-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>⚠️ Error</h3>
+            <p id="error-message"></p>
+            <button id="close-error-btn" class="btn btn-primary">Close</button>
+        </div>
+    </div>
+
+    <!-- Load the app with ES6 modules -->
+    <script type="module" src="/App-new.js"></script>
+</body>
+</html>
