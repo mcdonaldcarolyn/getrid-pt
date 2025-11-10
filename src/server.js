@@ -7,7 +7,7 @@ const csv = require('csv-parser');
 const OpenAI = require('openai');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 
 // Initialize OpenAI
 const openai = new OpenAI({
@@ -254,6 +254,7 @@ app.post('/api/upload', upload.single('image'), async (req, res) => {
         identified_item: identification.item_name,
         category: identification.category,
         condition_assessment: identification.condition,
+        description: identification.description,
         recommendations: recommendations
       });
     } catch (error) {

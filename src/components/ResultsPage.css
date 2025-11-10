@@ -1,0 +1,453 @@
+/* ============================================
+   RESULTS PAGE STYLES - COLLAPSIBLE DESIGN
+   ============================================ */
+
+/**
+ * Design reasoning:
+ * - All 5 recommendation types always visible
+ * - Collapsible boxes with smooth animations
+ * - Triangle icon rotates on expand
+ * - Color-coded left border for each type
+ * - Visual distinction between recommended and not recommended
+ * - Priority badges for important recommendations
+ */
+
+.results-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.results-container {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* New Search button */
+.new-search-btn {
+  background: none;
+  border: none;
+  color: #667eea;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 8px 12px;
+  margin-bottom: 20px;
+  transition: all 0.2s;
+  border-radius: 6px;
+}
+
+.new-search-btn:hover {
+  background-color: #f0f0f0;
+}
+
+/* Results header */
+.results-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-bottom: 30px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.item-name {
+  font-size: 32px;
+  color: #333;
+  margin: 0 0 15px 0;
+  font-weight: 700;
+}
+
+.condition-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* AI Analysis Section */
+.analysis-section {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 30px;
+  border-left: 4px solid #667eea;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.analysis-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 15px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.analysis-description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #555;
+  margin: 0 0 15px 0;
+}
+
+.analysis-category {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.category-label {
+  font-weight: 600;
+  color: #666;
+}
+
+.category-value {
+  background-color: #667eea;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* Recommendations list */
+.recommendations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Individual recommendation box */
+.recommendation-box {
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.recommendation-box.has-data {
+  border-color: #b0b0b0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.recommendation-box.has-data:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.recommendation-box.no-data {
+  opacity: 0.6;
+}
+
+/* Recommendation header (clickable) */
+.recommendation-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  background-color: #f8f9fa;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border-left: 5px solid #ccc;
+  user-select: none;
+}
+
+.recommendation-box.has-data .recommendation-header {
+  background-color: #fff;
+}
+
+.recommendation-header:hover {
+  background-color: #f0f1f3;
+}
+
+/* Triangle icon */
+.triangle-icon {
+  font-size: 12px;
+  color: #666;
+  transition: transform 0.3s ease;
+  display: inline-block;
+  width: 16px;
+}
+
+.triangle-icon.expanded {
+  transform: rotate(90deg);
+}
+
+/* Recommendation icon (emoji) */
+.recommendation-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+/* Recommendation type text */
+.recommendation-type {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  flex-grow: 1;
+}
+
+/* Priority badge */
+.priority-badge {
+  background-color: #4caf50;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Not recommended label */
+.not-recommended-label {
+  color: #999;
+  font-size: 14px;
+  font-style: italic;
+}
+
+/* Collapsible content area */
+.recommendation-content {
+  padding: 20px;
+  background-color: #fff;
+  border-top: 1px solid #e0e0e0;
+  animation: slideDown 0.3s ease-out;
+}
+
+/* Reasoning text */
+.recommendation-reasoning {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.6;
+  margin: 0 0 20px 0;
+  padding: 12px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border-left: 3px solid #667eea;
+}
+
+/* Not recommended message */
+.not-recommended-message {
+  font-size: 14px;
+  color: #999;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Options list */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* No options message */
+.no-options {
+  font-size: 14px;
+  color: #999;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Option card */
+.option-card {
+  background-color: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 16px;
+  transition: all 0.2s;
+}
+
+.option-card:hover {
+  border-color: #667eea;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+}
+
+/* Organization name */
+.option-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* Option detail row */
+.option-detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #555;
+}
+
+.option-detail:last-child {
+  margin-bottom: 0;
+}
+
+/* Detail icon */
+.detail-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* Option link */
+.option-link {
+  color: #667eea;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.option-link:hover {
+  color: #5568d3;
+  text-decoration: underline;
+}
+
+/* Option notes */
+.option-notes {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e0e0e0;
+  font-size: 13px;
+  color: #666;
+  font-style: italic;
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 2000px;
+  }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .results-container {
+    padding: 25px;
+  }
+
+  .item-name {
+    font-size: 26px;
+  }
+
+  .analysis-section {
+    padding: 20px;
+    margin-bottom: 25px;
+  }
+
+  .analysis-title {
+    font-size: 16px;
+  }
+
+  .analysis-description {
+    font-size: 14px;
+  }
+
+  .recommendation-header {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .recommendation-icon {
+    font-size: 20px;
+  }
+
+  .recommendation-type {
+    font-size: 16px;
+  }
+
+  .recommendation-content {
+    padding: 16px;
+  }
+
+  .option-card {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .results-page {
+    padding: 10px;
+  }
+
+  .results-container {
+    padding: 20px;
+  }
+
+  .item-name {
+    font-size: 22px;
+  }
+
+  .condition-badge {
+    font-size: 12px;
+    padding: 6px 16px;
+  }
+
+  .analysis-section {
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+
+  .analysis-title {
+    font-size: 15px;
+  }
+
+  .analysis-description {
+    font-size: 13px;
+  }
+
+  .analysis-category {
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+
+  .recommendation-header {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .recommendation-icon {
+    font-size: 18px;
+  }
+
+  .recommendation-type {
+    font-size: 15px;
+  }
+
+  .priority-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+  }
+
+  .recommendation-content {
+    padding: 14px;
+  }
+
+  .recommendation-reasoning {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .option-card {
+    padding: 12px;
+  }
+
+  .option-name {
+    font-size: 15px;
+  }
+
+  .option-detail {
+    font-size: 13px;
+  }
+}
